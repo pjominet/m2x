@@ -32,16 +32,23 @@ table {
     border-collapse: collapse;
     width: 100%;
     margin: 1em 0;
+    border: 1px solid #1aa78b;
 }
 
 th, td {
-    border: 1px solid #ddd;
-    padding: 8px;
+    border: 1px solid #1aa78b;
+    padding: 8px 12px;
     text-align: left;
 }
 
 th {
-    background-color: #f5f5f5;
+    background-color: #1aa78b;
+    color: white;
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background-color: #f0fafa;
 }
 
 /* Headings - keep with following content */
@@ -53,18 +60,21 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Header colors - blue/teal theme */
 h1 {
-    color: #1a3a5c;
-    border-bottom: 3px solid #1a3a5c;
+    color: #104589;
+    border-bottom: 2px solid #104589;
     padding-bottom: 8px;
     margin-bottom: 16px;
 }
 
-h2, h3 {
-    color: #00a5a5;
+h2 {
+    color: #1aa78b;
+    border-bottom: 1px solid #1aa78b;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
 }
 
-h4, h5, h6 {
-    color: #1a3a5c;
+h3, h4, h5, h6 {
+    color: #104589;
 }
 
 /* Ensure paragraphs/lists after headings stay with the heading */
@@ -89,8 +99,8 @@ p {
 
 /* Links */
 a {
-    color: #00a5a5;
-    text-decoration: underline;
+    color: #157388;
+    text-decoration: none;
 }
 
 /* Mermaid diagrams - constrain size */

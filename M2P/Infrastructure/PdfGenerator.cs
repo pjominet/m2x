@@ -19,7 +19,7 @@ public class PdfGenerator(string sourceDir, string title, string? coverPdfPath, 
     // Header/footer styles (must be inline - Chromium PDF headers/footers don't support external CSS)
     private const string HeaderStyle = "font-size: 9px; width: 100%; display: flex; justify-content: space-between; align-items: center; color: #666; padding: 5px 20px;";
     private const string FooterStyle = "font-size: 8px; width: 100%; display: flex; justify-content: space-between; align-items: center; color: #666; padding: 5px 20px;";
-    private const string PageNumberStyle = "display: inline-flex; justify-content: center; align-items: center; width: 24px; height: 24px; background-color: #00a5a5; color: white; border-radius: 50%; font-weight: bold;";
+    private const string PageNumberStyle = "display: inline-flex; justify-content: center; align-items: center; width: 24px; height: 24px; background-color: #1aa78b; color: white; border-radius: 50%; font-weight: bold;";
     private const string HeaderTitleStyle = "color: #1a3a5c; font-style: italic;";
 
     public async Task GenerateAsync()
