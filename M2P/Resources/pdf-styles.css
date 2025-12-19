@@ -93,6 +93,18 @@ a {
     text-decoration: underline;
 }
 
+/* Mermaid diagrams - constrain size */
+.mermaid {
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.mermaid svg {
+    max-width: 100%;
+    max-height: 750px;
+    height: auto;
+}
+
 /* Body */
 body {
     font-family: 'Segoe UI', Arial, sans-serif;

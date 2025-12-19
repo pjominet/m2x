@@ -133,16 +133,38 @@ public class PdfGenerator(string sourceDir, string title, string? coverPdfPath, 
     private static void MergePdfs(string coverPath, string contentPath, string outputPath)
     {
         using var outputDocument = new PdfDocument();
-
-        // Add cover page(s)
         using var coverDocument = PdfReader.Open(coverPath, PdfDocumentOpenMode.Import);
-        foreach (var page in coverDocument.Pages)
-            outputDocument.AddPage(page);
-
-        // Add content pages
         using var contentDocument = PdfReader.Open(contentPath, PdfDocumentOpenMode.Import);
-        foreach (var page in contentDocument.Pages)
-            outputDocument.AddPage(page);
+
+        switch (coverDocument.PageCount)
+        {
+            // Cover PDF must be 1 or 2 pages
+            case > 2:
+                throw new ArgumentException($"Cover PDF must have 1 or 2 pages, but has {coverDocument.PageCount}");
+            // If cover PDF has 2 pages, treat as front cover + back cover with content in middle
+            case 2:
+            {
+                // Front cover (first page)
+                outputDocument.AddPage(coverDocument.Pages[0]);
+
+                // Content pages
+                foreach (var page in contentDocument.Pages)
+                    outputDocument.AddPage(page);
+
+                // Back cover (second page)
+                outputDocument.AddPage(coverDocument.Pages[1]);
+                break;
+            }
+            default:
+            {
+                // Single page cover: prepend cover page
+                outputDocument.AddPage(coverDocument.Pages[0]);
+
+                foreach (var page in contentDocument.Pages)
+                    outputDocument.AddPage(page);
+                break;
+            }
+        }
 
         outputDocument.Save(outputPath);
     }
