@@ -15,9 +15,12 @@ public sealed class AppLogger : IDisposable
 
         try
         {
-            var timestamp = DateTime.Now.ToString("s");
+            var timestamp = DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss");
             var logFileName = $"{appName}_{timestamp}.log";
-            var logsDir = Path.Combine(AppContext.BaseDirectory, "logs");
+            // Use the actual exe location, not the temp extraction folder
+            var exePath = Environment.ProcessPath;
+            var exeDir = exePath is not null ? Path.GetDirectoryName(exePath) : AppContext.BaseDirectory;
+            var logsDir = Path.Combine(exeDir ?? AppContext.BaseDirectory, "logs");
             Directory.CreateDirectory(logsDir);
             LogFilePath = Path.Combine(logsDir, logFileName);
 

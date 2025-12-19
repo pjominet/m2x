@@ -2,7 +2,7 @@ using M2X.Core;
 
 namespace M2W.Infrastructure;
 
-public class WordGenerator(string sourceDir, string outputFile, bool keepTempFiles, string? templatePath = null)
+public class WordGenerator(string sourceDir, string outputFile, bool keepTempFiles, bool useTemplate, string? templatePath = null)
 {
     private readonly string _sourceDir = Path.GetFullPath(sourceDir);
     private readonly TemplateProcessor _templateProcessor = new(templatePath);
@@ -28,11 +28,16 @@ public class WordGenerator(string sourceDir, string outputFile, bool keepTempFil
             await using var mermaidRenderer = new MermaidRenderer(tempDir);
             var processedMarkdown = await mermaidRenderer.ProcessMarkdownAsync(combinedMarkdown);
 
-            Console.WriteLine("\nGenerating Word document...");
-
-            if (_templateProcessor.HasTemplate)
+            if (useTemplate && _templateProcessor.HasTemplate)
+            {
+                Console.WriteLine("\nGenerating Word document with template...");
                 await _templateProcessor.GenerateFromTemplateAsync(processedMarkdown, outputPath, tempDir);
-            else TemplateProcessor.GenerateWithoutTemplate(processedMarkdown, outputPath, tempDir);
+            }
+            else
+            {
+                Console.WriteLine("\nGenerating plain Word document...");
+                TemplateProcessor.GenerateWithoutTemplate(processedMarkdown, outputPath, tempDir);
+            }
 
             Console.WriteLine($"\nWord document generated successfully: {outputPath}");
         }

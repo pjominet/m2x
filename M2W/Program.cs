@@ -19,9 +19,15 @@ var keepTempFilesOption = new Option<bool>("--keep-temp", "-k")
     DefaultValueFactory = _ => false
 };
 
+var useTemplateOption = new Option<bool>("--use-template", "-u")
+{
+    Description = "Use company template with cover pages (default: false)",
+    DefaultValueFactory = _ => false
+};
+
 var templateOption = new Option<FileInfo?>("--template", "-t")
 {
-    Description = "Custom Word template file (default: embedded company template)"
+    Description = "Custom Word template file (only used if --use-template is set)"
 };
 
 var rootCommand = new RootCommand("Generates a Word document from documentation markdown files")
@@ -29,6 +35,7 @@ var rootCommand = new RootCommand("Generates a Word document from documentation 
     inputFolderOption,
     outputFileOption,
     keepTempFilesOption,
+    useTemplateOption,
     templateOption
 };
 
@@ -37,6 +44,7 @@ rootCommand.SetAction(async (parseResult, _) =>
     var inputFolder = parseResult.GetValue(inputFolderOption)!;
     var outputFile = parseResult.GetValue(outputFileOption) ?? $"{inputFolder.Name}.docx";
     var keepTempFiles = parseResult.GetValue(keepTempFilesOption);
+    var useTemplate = parseResult.GetValue(useTemplateOption);
     var template = parseResult.GetValue(templateOption);
 
     using var logger = new AppLogger("M2W", new Dictionary<string, string?>
@@ -44,6 +52,7 @@ rootCommand.SetAction(async (parseResult, _) =>
         ["input-folder"] = inputFolder.FullName,
         ["output-file"] = outputFile,
         ["keep-temp"] = keepTempFiles.ToString(),
+        ["use-template"] = useTemplate.ToString(),
         ["template"] = template?.FullName
     });
 
@@ -51,6 +60,7 @@ rootCommand.SetAction(async (parseResult, _) =>
         inputFolder.FullName,
         outputFile,
         keepTempFiles,
+        useTemplate,
         template?.FullName);
 
     await generator.GenerateAsync();
