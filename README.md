@@ -4,16 +4,16 @@ A .NET solution containing command-line tools for converting Markdown documentat
 
 ## Projects
 
-| Project | Description |
-|---------|-------------|
-| **M2P** | Markdown to PDF converter |
-| **M2W** | Markdown to Word (DOCX) converter |
+| Project      | Description                                                |
+|--------------|------------------------------------------------------------|
+| **M2P**      | Markdown to PDF converter                                  |
+| **M2W**      | Markdown to Word (DOCX) converter                          |
 | **M2X.Core** | Shared library (Mermaid rendering, file scanning, logging) |
 
 ## Features
 
 - **Mermaid diagrams** - Rendered to images using Microsoft Edge (or Chromium fallback)
-- **Multiple markdown files** - Recursively scans folders, merges alphabetically
+- **Multiple Markdown files** - Recursively scans folders, merges alphabetically
 - **Logging** - All runs logged to `logs/` folder alongside executable
 - **Company template support** (M2W) - Embedded Word template with custom styles
 
@@ -41,7 +41,7 @@ dotnet publish M2W -c Release
 
 # M2P - Markdown to PDF
 
-Converts a folder of Markdown files into a single PDF document.
+Converts a folder of Markdown files into a single PDF document with optional cover page, headers, and footers.
 
 ### Usage
 
@@ -51,17 +51,44 @@ M2P.exe --input-folder <path> [options]
 
 ### Options
 
-| Option           | Short | Description                                              |
-|------------------|-------|----------------------------------------------------------|
-| `--input-folder` | `-i`  | **Required.** Source folder containing markdown files    |
-| `--output-file`  | `-o`  | Output PDF filename (default: `<input-folder-name>.pdf`) |
-| `--keep-temp`    | `-k`  | Keep temporary files after generation                    |
+| Option           | Short | Description                                                                      |
+|------------------|-------|----------------------------------------------------------------------------------|
+| `--input-folder` | `-i`  | **Required.** Source folder containing markdown files                            |
+| `--title`        | `-t`  | Document title (used for output filename and header, default: input folder name) |
+| `--cover`        | `-c`  | Cover page PDF file to prepend                                                   |
+| `--keep-temp`    | `-k`  | Keep temporary HTML files after generation                                       |
 
-### Example
+### Examples
 
+**Basic usage** - uses folder name as title:
 ```bash
-M2P.exe -i C:\Projects\MyApp\docs -o Documentation.pdf
+M2P.exe -i C:\Projects\MyApp\docs
 ```
+
+**With custom title** - outputs `Technical Documentation.pdf` with matching header:
+```bash
+M2P.exe -i C:\Projects\MyApp\docs -t "Technical Documentation"
+```
+
+**With cover page**:
+```bash
+M2P.exe -i C:\Projects\MyApp\docs -t "Technical Documentation" -c C:\Templates\cover.pdf
+```
+
+### Page Breaks
+
+Insert page breaks anywhere in your markdown using:
+```html
+<div style="page-break-after: always;"></div>
+```
+
+### PDF Features
+
+- **A4 format** with configurable margins
+- **Header** with document title on each page
+- **Footer** with page numbers (Page X of Y)
+- **Cover page** support (optional PDF prepended)
+- **Mermaid diagrams** rendered automatically
 
 ---
 
