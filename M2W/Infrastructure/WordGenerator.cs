@@ -15,8 +15,8 @@ public class WordGenerator(string sourceDir, string outputFile, bool keepTempFil
         var outputPath = Path.Combine(_sourceDir, outputFile);
         MarkdownFileScanner.CleanupPreviousOutput(outputPath, outputFile);
 
-        // Create temp directory for Mermaid diagram images
-        var tempDir = Path.Combine(_sourceDir, ".m2w-temp");
+        // Create temp directory for Mermaid diagram images (alongside exe)
+        var tempDir = Path.Combine(AppContext.BaseDirectory, "tmp", "m2w-temp");
         Directory.CreateDirectory(tempDir);
 
         try

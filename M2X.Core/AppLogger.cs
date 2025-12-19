@@ -15,7 +15,7 @@ public sealed class AppLogger : IDisposable
 
         try
         {
-            var timestamp = DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss");
+            var timestamp = DateTime.Now.ToString("s");
             var logFileName = $"{appName}_{timestamp}.log";
             var logsDir = Path.Combine(AppContext.BaseDirectory, "logs");
             Directory.CreateDirectory(logsDir);
@@ -40,7 +40,7 @@ public sealed class AppLogger : IDisposable
     private static void WriteHeader(string appName, IDictionary<string, string?> parameters)
     {
         Console.WriteLine(new string('=', 60));
-        Console.WriteLine($"{appName} - {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
+        Console.WriteLine($"{appName} - {DateTime.Now:s}");
         Console.WriteLine(new string('=', 60));
         Console.WriteLine("Parameters:");
 
