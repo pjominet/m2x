@@ -12,6 +12,7 @@
 
     <ItemGroup>
         <EmbeddedResource Include="Resources\pdf-styles.css" />
+        <EmbeddedResource Include="Resources\tp-logo.png" />
     </ItemGroup>
 
     <ItemGroup>

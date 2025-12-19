@@ -17,8 +17,10 @@ public class PdfGenerator(string sourceDir, string title, string? coverPdfPath, 
     private static readonly string ChromiumCacheDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "M2P", "chromium");
 
     // Header/footer styles (must be inline - Chromium PDF headers/footers don't support external CSS)
-    private const string HeaderStyle = "font-size: 9px; width: 100%; text-align: center; color: #666; padding: 10px 20px; border-bottom: 1px solid #eee;";
-    private const string FooterStyle = "font-size: 9px; width: 100%; text-align: center; color: #999; padding: 10px 20px; border-top: 1px solid #eee;";
+    private const string HeaderStyle = "font-size: 9px; width: 100%; display: flex; justify-content: space-between; align-items: center; color: #666; padding: 5px 20px;";
+    private const string FooterStyle = "font-size: 8px; width: 100%; display: flex; justify-content: space-between; align-items: center; color: #666; padding: 5px 20px;";
+    private const string PageNumberStyle = "display: inline-flex; justify-content: center; align-items: center; width: 24px; height: 24px; background-color: #00a5a5; color: white; border-radius: 50%; font-weight: bold;";
+    private const string HeaderTitleStyle = "color: #1a3a5c; font-style: italic;";
 
     public async Task GenerateAsync()
     {
@@ -51,8 +53,8 @@ public class PdfGenerator(string sourceDir, string title, string? coverPdfPath, 
                 Right = "15mm"
             },
             ModuleOptions = ModuleOptions.Remote, // Use CDN for Mermaid, MathJax, etc.
-            HeaderHtml = $"<div style=\"{HeaderStyle}\">{title}</div>",
-            FooterHtml = $"<div style=\"{FooterStyle}\">Page <span class=\"pageNumber\"></span> of <span class=\"totalPages\"></span></div>"
+            HeaderHtml = $"<div style=\"{HeaderStyle}\"><span style=\"{HeaderTitleStyle}\">{title}</span><img src=\"{GetLogoData()}\" style=\"height: 20px;\" /></div>",
+            FooterHtml = $"<div style=\"{FooterStyle}\"><span style=\"{PageNumberStyle}\"><span class=\"pageNumber\"></span></span><span>Technology Partner - 55 rue de Luxembourg L-4391 Pontpierre – 2023©</span><span></span></div>"
         };
 
         try
@@ -143,5 +145,16 @@ public class PdfGenerator(string sourceDir, string title, string? coverPdfPath, 
             outputDocument.AddPage(page);
 
         outputDocument.Save(outputPath);
+    }
+
+    private static string GetLogoData()
+    {
+        var assembly = Assembly.GetExecutingAssembly();
+        var resourceName = assembly.GetManifestResourceNames().First(n => n.EndsWith("tp-logo.png"));
+        using var stream = assembly.GetManifestResourceStream(resourceName)!;
+        using var ms = new MemoryStream();
+        stream.CopyTo(ms);
+        var base64 = Convert.ToBase64String(ms.ToArray());
+        return $"data:image/png;base64,{base64}";
     }
 }

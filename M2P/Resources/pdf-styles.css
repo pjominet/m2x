@@ -51,6 +51,22 @@ h1, h2, h3, h4, h5, h6 {
     break-after: avoid;
 }
 
+/* Header colors - blue/teal theme */
+h1 {
+    color: #1a3a5c;
+    border-bottom: 3px solid #1a3a5c;
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+}
+
+h2, h3 {
+    color: #00a5a5;
+}
+
+h4, h5, h6 {
+    color: #1a3a5c;
+}
+
 /* Ensure paragraphs/lists after headings stay with the heading */
 h1 + *, h2 + *, h3 + *, h4 + *, h5 + *, h6 + * {
     page-break-before: avoid;
@@ -73,8 +89,8 @@ p {
 
 /* Links */
 a {
-    color: #0066cc;
-    text-decoration: none;
+    color: #00a5a5;
+    text-decoration: underline;
 }
 
 /* Body */
