@@ -159,6 +159,11 @@ M2X/
    - **M2P**: HTML → PDF via Puppeteer Sharp
    - **M2W**: Markdown → DOCX via DocSharp.Markdown with template
 
+## Acknowledgements
+
+- **[Markdown2Pdf](https://github.com/Flayms/Markdown2Pdf)** by Flayms - The core library powering M2P's PDF generation
+- **[DocSharp.Markdown](https://github.com/manfromarce/DocSharp)** - Markdown to DOCX conversion for M2W
+
 ## License
 
 MIT
