@@ -32,7 +32,7 @@ public class PdfGenerator(string sourceDir, string title, string? coverPdfPath, 
         var chromePath = await EnsureChromiumAsync();
 
         // Extract CSS to temp file for Markdown2Pdf Theme option
-        // var cssPath = await ExtractCssAsync();
+        var cssPath = await ExtractCssAsync();
 
         Console.WriteLine("\nGenerating PDF...");
 
@@ -42,7 +42,7 @@ public class PdfGenerator(string sourceDir, string title, string? coverPdfPath, 
             DocumentTitle = title,
             KeepHtml = keepTempFiles,
             Format = PuppeteerSharp.Media.PaperFormat.A4,
-            // Theme = Theme.Custom(cssPath),
+            Theme = Theme.Custom(cssPath),
             MarginOptions = new MarginOptions
             {
                 Top = "18mm",
@@ -131,7 +131,7 @@ public class PdfGenerator(string sourceDir, string title, string? coverPdfPath, 
     private static void MergePdfs(string coverPath, string contentPath, string outputPath)
     {
         using var outputDocument = new PdfDocument();
-        
+
         // Add cover page(s)
         using var coverDocument = PdfReader.Open(coverPath, PdfDocumentOpenMode.Import);
         foreach (var page in coverDocument.Pages)
