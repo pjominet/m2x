@@ -2,8 +2,9 @@ using System.Reflection;
 using Markdown2Pdf;
 using Markdown2Pdf.Options;
 using M2X.Core;
+using PdfSharpCore.Pdf;
+using PdfSharpCore.Pdf.IO;
 using PuppeteerSharp;
-using UglyToad.PdfPig.Writer;
 
 namespace M2P.Infrastructure;
 
@@ -40,6 +41,7 @@ public class PdfGenerator(string sourceDir, string title, string? coverPdfPath, 
             ChromePath = chromePath,
             DocumentTitle = title,
             KeepHtml = keepTempFiles,
+            Format = PuppeteerSharp.Media.PaperFormat.A4,
             // Theme = Theme.Custom(cssPath),
             MarginOptions = new MarginOptions
             {
@@ -68,11 +70,19 @@ public class PdfGenerator(string sourceDir, string title, string? coverPdfPath, 
             if (hasCoverPage)
             {
                 Console.WriteLine("\tAdding cover page...");
-                var mergedBytes = PdfMerger.Merge(coverPdfPath!, contentPdfPath);
-                await File.WriteAllBytesAsync(outputPath, mergedBytes);
-
-                // Cleanup temp content file
-                File.Delete(contentPdfPath);
+                try
+                {
+                    MergePdfs(coverPdfPath!, contentPdfPath, outputPath);
+                    // Cleanup temp content file only if merge succeeded
+                    File.Delete(contentPdfPath);
+                }
+                catch (Exception mergeEx)
+                {
+                    await Console.Error.WriteLineAsync($"\tCover page merge failed: {mergeEx.Message}");
+                    // If merge failed, rename content to output
+                    if (File.Exists(contentPdfPath))
+                        File.Move(contentPdfPath, outputPath, overwrite: true);
+                }
             }
 
             Console.WriteLine($"\nPDF generated successfully: {outputPath}");
@@ -116,5 +126,22 @@ public class PdfGenerator(string sourceDir, string title, string? coverPdfPath, 
         await stream.CopyToAsync(fs);
 
         return tempPath;
+    }
+
+    private static void MergePdfs(string coverPath, string contentPath, string outputPath)
+    {
+        using var outputDocument = new PdfDocument();
+        
+        // Add cover page(s)
+        using var coverDocument = PdfReader.Open(coverPath, PdfDocumentOpenMode.Import);
+        foreach (var page in coverDocument.Pages)
+            outputDocument.AddPage(page);
+
+        // Add content pages
+        using var contentDocument = PdfReader.Open(contentPath, PdfDocumentOpenMode.Import);
+        foreach (var page in contentDocument.Pages)
+            outputDocument.AddPage(page);
+
+        outputDocument.Save(outputPath);
     }
 }

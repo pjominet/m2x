@@ -20,6 +20,7 @@
 
     <ItemGroup>
         <PackageReference Include="Markdown2Pdf" Version="2.2.3" />
+        <PackageReference Include="PdfSharpCore" Version="1.3.65" />
         <PackageReference Include="System.CommandLine" Version="2.0.1" />
     </ItemGroup>
 
