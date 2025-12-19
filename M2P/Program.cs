@@ -8,9 +8,14 @@ var inputFolderOption = new Option<DirectoryInfo>("--input-folder", "-i")
     Required = true
 };
 
-var outputFileOption = new Option<string?>("--output-file", "-o")
+var titleOption = new Option<string?>("--title", "-t")
 {
-    Description = "Output PDF filename (default: <input-folder-name>.pdf)"
+    Description = "Document title, without file extension (used for output filename and header, default: input folder name)"
+};
+
+var coverOption = new Option<FileInfo?>("--cover", "-c")
+{
+    Description = "Cover page PDF file to prepend"
 };
 
 var keepTempFilesOption = new Option<bool>("--keep-temp", "-k")
@@ -22,26 +27,30 @@ var keepTempFilesOption = new Option<bool>("--keep-temp", "-k")
 var rootCommand = new RootCommand("Generates a PDF from documentation markdown files")
 {
     inputFolderOption,
-    outputFileOption,
+    titleOption,
+    coverOption,
     keepTempFilesOption
 };
 
 rootCommand.SetAction(async (parseResult, _) =>
 {
     var inputFolder = parseResult.GetValue(inputFolderOption)!;
-    var outputFile = parseResult.GetValue(outputFileOption) ?? $"{inputFolder.Name}.pdf";
+    var title = parseResult.GetValue(titleOption) ?? inputFolder.Name;
+    var cover = parseResult.GetValue(coverOption);
     var keepTempFiles = parseResult.GetValue(keepTempFilesOption);
 
     using var logger = new AppLogger("M2P", new Dictionary<string, string?>
     {
         ["input-folder"] = inputFolder.FullName,
-        ["output-file"] = outputFile,
+        ["title"] = title,
+        ["cover"] = cover?.FullName,
         ["keep-temp"] = keepTempFiles.ToString()
     });
 
     var generator = new PdfGenerator(
         inputFolder.FullName,
-        outputFile,
+        title,
+        cover?.FullName,
         keepTempFiles);
 
     await generator.GenerateAsync();
